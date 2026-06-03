@@ -1,0 +1,29 @@
+plugins {
+	id 'java'
+	id 'net.serenity-bdd.serenity-gradle-plugin' version '3.9.8'
+}
+
+group = 'co.edu.pascualbravo.orange'
+version = '0.0.1-SNAPSHOT'
+
+repositories {
+	mavenCentral()
+}
+
+ext {
+	serenityVersion = '3.9.8'
+}
+
+dependencies {
+	implementation 'net.serenity-bdd:serenity-core:3.9.8'
+	implementation 'net.serenity-bdd:serenity-cucumber:3.9.8'
+	implementation 'net.serenity-bdd:serenity-screenplay:3.9.8'
+	implementation 'net.serenity-bdd:serenity-screenplay-webdriver:3.9.8'
+	testImplementation 'org.junit.platform:junit-platform-launcher:1.9.3'
+	testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.9.3'
+	testImplementation 'org.junit.vintage:junit-vintage-engine:5.9.3'
+}
+
+test {
+	systemProperties System.getProperties()
+}
